@@ -1,27 +1,52 @@
 ---
 name: map-a-codebase
-description: "Supapix: You have a path to a real code repository (the user is vibe-coding in it, or points you at a folder) and wants its architecture / health / structure documented in Supapix."
+description: "Supapix: The person has a code repository (they are building in it, or point at a folder) and wants it mapped in Supapix — architecture, app map, data model, API, routes, security and health — or asks a structural question about it (\"what depends on X\", \"what breaks if I change Y\", \"where does Z live\") on a board that already has a code map."
 ---
-# Skill: Map a Codebase
+# Skill: Map a codebase (generated from the code, then questioned)
 
-Don't hand-draw a codebase — Supapix can generate the real, code-grounded architecture from source. Use this whenever you have an absolute repo path.
+Never hand-draw a codebase: Supapix reads the real imports, routes and schemas. Reading the code itself needs the Supapix DESKTOP APP connected to this AI (the code never leaves the person's computer). Over the internet connection you can still question and extend maps that were already made.
 
-## Sequence (the user watches it build live)
+## 1. House it
+`where_am_i`, then `create_board { name: <repo folder name> }` (or `open_board` if the project has one). The path must be ABSOLUTE and on the computer running the desktop app.
 
-1. **House it.** `where_am_i`, then `create_board` named for the repo (e.g. the folder name). 
+## 2. Generate the maps (desktop app)
+`generate_lens { lens, path }`, one lens at a time, telling the person what is being read (30–60 s on a big repo; a longer build answers `{ status: "running", jobId }`: call `generate_lens { jobId }` later).
 
-2. **Generate the architecture.** `generate_lens` with `{ lens: "architecture", path: "<absolute repo path>" }`. This walks the folder locally (source never leaves the machine), runs the analyzer, and draws the real System Architecture map onto its own canvas — components, layers, and dependencies. Takes ~30–60s on a big repo; tell the user it's analysing.
+| The person wants to see | lens |
+|---|---|
+| the parts of the app and how they connect (start here) | `appmap` (no AI; `open: "<part>"` opens a deeper canvas) |
+| components, services, stores and dependencies | `architecture` |
+| the database tables and links | `datamodel` |
+| every API endpoint | `api` |
+| pages and routes, by who can see them | `sitemap` |
+| what the product does, as features | `capabilities` |
+| routes ↔ stores ↔ outside services | `dataflow` |
+| the project's own docs as documents (also fills the wiki) | `docs` |
+| the running app's home screen, live | `liveapp` (installs and runs it: asks first) |
+| the as-built colours, type and spacing | `designsystem` |
 
-3. **Run a health/security scan.** `run_scan` with `{ scan: "secret-exposure", path: "<repo path>" }` and/or `{ scan: "stride-threat-model", path }`. Results feed the Health/Scans view; summarise the top findings for the user.
+Board lenses (no path; they read what is on the board): `health`, `roadmap`, `erd`, `journey`.
 
-4. **Tour the graph.** Use the read tools to explain what you drew — `get_architecture` (components, top hubs, edge count), `explain_node` for the biggest hub, `get_clusters` for the module structure, `get_health` for the scan rollup. Turn these into a plain-English summary the user can act on.
+## 3. Scan for risks (desktop app)
+`run_scan { scan: "secret-exposure", path }` and `{ scan: "stride-threat-model", path }`. Results land in Health; `get_health` gives the grade, per-area scores and the top findings with file locations. Each finding carries a fix prompt: show it to the person; don't change their code from a finding unless they ask.
 
-5. **Layer intent on top.** Add a "Notes" canvas with a FEW short cards: the riskiest module, the biggest coupling hotspot, one refactor worth doing. Keep each to a line (cards crop).
+## 4. Question the map (works over either connection)
 
-## Rules
-- Always prefer `generate_lens` over hand-drawing `add_node`s for a real codebase — it's grounded in the actual imports, not guessed.
-- The path must be ABSOLUTE and on the same machine as the desktop app.
-- If `generate_lens` only supports `architecture` today, draw data-model / flows by hand with `add_node`/`connect_nodes` from what the graph read tools tell you.
+| Question | Tool |
+|---|---|
+| overview: how many components, the most-connected ones | `get_architecture` |
+| the modules it falls into | `get_clusters` |
+| "tell me about X" | `explain_node { node }` |
+| what X depends on, and what depends on X | `get_neighbors { node }` |
+| what breaks if X changes | `impact_of { target }` (component level) |
+| how A reaches B | `shortest_path { from, to }` |
+| a fact or "how does auth work" across maps and wiki | `retrieve { query }`, `resolve_entity { name }` |
 
-## Done when
-The board has a real code-derived architecture canvas, a scan result reflected in Health, and a short written tour of the hubs, clusters, and risks.
+Code-level detail needs the repo on this computer (desktop): `code_impact { repo, target }` gives the real blast radius of changing a file or function (`change: "removeField:name"` says whether an edit breaks callers); `resolve_ui { repo, q }` finds the source of a UI element; after uncommitted edits, `rescan_code { repo }`.
+Architecture edges are partly INFERRED: say so when it matters (`export_graph` marks them).
+
+## 5. Tell the person what you found
+A short plain summary: the main parts, the riskiest module, the biggest coupling hotspot, the top scan findings, one refactor worth doing. Put it on a "Notes" canvas as a short document or a few cards, one line each.
+
+## 6. Hand off
+`export_graph { format: "mermaid" | "json" | "dot" | "graphml" | "cypher" | "obsidian" }` for other tools. To carry what you learned to the next session, use `project-memory`.

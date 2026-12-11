@@ -31,7 +31,7 @@ Write the brief in this anatomy and pass it as `brief` to `add_animation` (it be
 - the legacy cartoon `spring` on UI; more than one hero per shot
 - holds shorter than 0.3 s per word + 0.5 s
 
-## 3. Feeling → numbers (use A1's motion tokens)
+## 3. Feeling → numbers (use Supapix's motion tokens)
 
 | They say | You write |
 |---|---|
@@ -41,7 +41,7 @@ Write the brief in this anatomy and pass it as `brief` to `add_animation` (it be
 | "bouncy / playful" | `spring-bouncy` (ζ 0.5) on ONE accent only; everything else `spring-soft` |
 | "physical / weighty" | `spring-critical` (ζ 1), anticipation: 2–4 frames of 3–5% counter-move before the move |
 | "energetic" | cuts on beats (beatGrid bpm), 3–6 frame staggers, secondary moves 50–70% of the hero's travel |
-| "elegant type" | words staggered by token `word` (90 ms) or letters by `letter` (1 frame), `ease-out-quint`, rise 24 px — `split` on a text layer is stored now and drawn per unit once wave C lands; until then stagger separate layers |
+| "elegant type" | `split: { mode: "words", stagger: "word" }` (90 ms) on the text layer, or `mode: "letters"` with stagger `letter` (1 frame); `ease-out-quint`, rise 24 px; each word or letter plays the layer's own entrance |
 | "readable" | hold ≥ 0.3 s/word + 0.5 s, contrast ≥ 4.5:1 on every frame, nothing moves while read |
 
 Rules of thumb: one hero per shot; secondary moves start 100–200 ms (3–6 frames at 30 fps) after the hero with 50–70% of its travel; exits are 40–50% shorter than entrances and ease IN; land a visual one frame before its sound.
@@ -77,4 +77,6 @@ Rules of thumb: one hero per shot; secondary moves start 100–200 ms (3–6 fra
 ## 7. Routing (in-app and agents)
 
 - Motion graphics → native (`add_animation`, then `edit_animation`; the same commands in the app). Editable, deterministic, exports MP4/GIF/WebM.
-- Kling / AI video only for FOOTAGE the person explicitly asked for: realistic, photoreal, live action, b-roll, drone shot, "AI video", or a real-world scene of people/animals/places moving.
+- Motion they already have: a Lottie or After Effects export → `import_lottie { url | json | fileItemId }` (editable, layers keep their names). A video whose motion they want as a starting point → `extract_frames`, `read_motion`, then `rebuild_motion` (a reference, not a copy; `refine_motion` is a paid AI pass).
+- Kling / AI video only for FOOTAGE the person explicitly asked for: realistic, photoreal, live action, b-roll, drone shot, "AI video", or a real-world scene of people/animals/places moving (`generate_video`, paid, asks first).
+- Cutting clips together, captions and product clips of their app: `make-a-video`.

@@ -38,3 +38,9 @@ add_image  {src:"…", x:1420,y:140,width:220,height:220, maskShape:"circle", bl
 render_frame {frameId} → judge → adjust → render_frame again
 ```
 A brand book = one canvas per section (cover, positioning, identity, type, colour, voice, applications), each built this way. Name canvases like chapters.
+
+## Start fast, then art-direct
+- Read `get_brand` first and use its colours (`fill: "brand.<name>"`) and fonts; `add_image { brandLogo: "main-logo" }` places the logo.
+- For social posts, a poster or a brand book, `create_artifact { type: "social" | "poster" | "brand_book", … }` gives editable frames in the brand in one call; then art-direct them with the grammar above.
+- Same design, other sizes (the story version of a post, A4 from a slide): `adapt_frame { frameId, presetId }` reflows it; pin footers and logos first with `update_item { id, constraints }`.
+- Before you say it is done, follow `review-a-design`.

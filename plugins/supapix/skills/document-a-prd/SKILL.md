@@ -6,13 +6,16 @@ description: "Supapix: The user hands you a brief, PRD, spec, feature doc, clien
 
 Turn a written brief into a rich, multi-canvas Supapix board the user can show a client or manager. The golden rule is **TRANSFORM, don't transcribe** — a PRD becomes a diagram + a timeline + a plan + tables, never paragraphs pasted into cards.
 
+## A long document or a suite of PRDs
+For a big file or several PRDs at once, `ingest_document { text, filename }` (desktop: `{ filePath }`) runs the same pipeline as a drag-in: it extracts the spec and builds the canvases, one deep-dive per feature PRD. It answers a `jobId`: call again with `{ jobId }` every ~30 s until done, then check and extend what it built with the steps below. For a single brief, build by hand as below.
+
 ## Sequence (build for a live audience — the user WATCHES each step land)
 
 Do these one canvas at a time, in order, so the board visibly evolves on screen. Each artefact call switches the app to its canvas and pans the camera — that real-time progress is the point, so don't batch silently.
 
 1. **House it.** `where_am_i` to orient, then `create_board` named for the project (e.g. "Acme — Member Portal"). Check `list_canvas_types` — each artefact below belongs on a TYPED canvas: create it with `create_canvas(name, type)` FIRST, then pass the same `pageName` to the drawing tools. Mapping: component diagram → `architecture` · state machine / journey / process flow → `userflows` · ERD/schema → `datamodel` · site map / screens → `sitemap`. Plans, gantt, kanban, pricing go on plain canvases.
 
-2. **System Architecture** — `create_canvas("System Architecture", type: "architecture")`, the centerpiece. Read the brief for every component, service, integration, database, and external platform. `add_node` for each (`type`: ui/client/service/data/store/queue/external/actor). Then `connect_nodes` between them, each arrow LABELLED with what flows ("member status", "payment token", "webhook: activate access"). Aim for a real diagram, 6–15 nodes. If the brief has a state machine or user journey (e.g. a presales token flow), give it its own `userflows` canvas the same way; an entity model gets a `datamodel` canvas.
+2. **System Architecture** — `create_canvas("System Architecture", type: "architecture")`, the centerpiece. Read the brief for every component, service, integration, database, and external platform, then draw it in ONE call: `build_canvas { kind: "architecture", spec: { title, components, connections } }` or `add_diagram { nodes, edges }` (node `type`: service/ui/client/data/queue/external/actor), each connection LABELLED with what flows ("member status", "payment token", "webhook: activate access"). Aim for a real diagram, 6–15 nodes; never an `add_node` loop. If the brief has a state machine or user journey (e.g. a presales token flow), give it its own `userflows` canvas (`build_canvas { kind: "states" }` or `add_diagram`); an entity model gets a `datamodel` canvas (`build_canvas { kind: "erd" }`). `draw-a-diagram` has the details.
 
 3. **Timeline** (canvas: "Timeline") — if the brief has ANY dates, phases, milestones, or a launch schedule → `add_gantt_chart`, one bar per phase with real start/duration. Almost every project brief warrants this.
 

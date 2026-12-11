@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "supapix",
+  "version": "1.0.0-h3fe8f7167b",
+  "description": "Connects your AI to your Supapix boards (the Supapix MCP server) and adds Supapix's skills: slide decks, design rules and reviews, data slides, brand spreads, motion, flows, PRDs, launch plans and codebase maps.",
+  "author": {
+    "name": "Supapix",
+    "url": "https://supapix.ai"
+  },
+  "homepage": "https://app.supapix.ai/help/ai-mcp-connections",
+  "license": "MIT",
+  "keywords": [
+    "supapix",
+    "canvas",
+    "whiteboard",
+    "design",
+    "slides",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Supapix",
+        "shortDescription": "Your Supapix boards and Supapix's design skills",
+        "longDescription": "Connects your AI to your Supapix boards (the Supapix MCP server) and adds Supapix's skills: slide decks, design rules and reviews, data slides, brand spreads, motion, flows, PRDs, launch plans and codebase maps.",
+        "developerName": "Supapix",
+        "category": "Productivity",
+        "websiteURL": "https://supapix.ai",
+        "privacyPolicyURL": "https://app.supapix.ai/privacy",
+        "termsOfServiceURL": "https://app.supapix.ai/terms",
+        "defaultPrompt": [
+          "List my Supapix boards.",
+          "Make a five-slide deck on a new Supapix board."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

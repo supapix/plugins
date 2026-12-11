@@ -1,0 +1,16 @@
+{
+  "name": "supapix",
+  "owner": {
+    "name": "Supapix",
+    "url": "https://supapix.ai"
+  },
+  "description": "Supapix for Claude: the Supapix connector and skills.",
+  "plugins": [
+    {
+      "name": "supapix",
+      "source": "./plugins/supapix",
+      "description": "Connects your AI to your Supapix boards (the Supapix MCP server) and adds Supapix's skills: slide decks, design rules and reviews, data slides, brand spreads, motion, flows, PRDs, launch plans and codebase maps.",
+      "category": "productivity"
+    }
+  ]
+}

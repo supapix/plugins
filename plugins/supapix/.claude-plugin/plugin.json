@@ -1,8 +1,8 @@
 {
   "name": "supapix",
   "displayName": "Supapix",
-  "version": "1.0.0-h3fe8f7167b",
-  "description": "Connects your AI to your Supapix boards (the Supapix MCP server) and adds Supapix's skills: slide decks, design rules and reviews, data slides, brand spreads, motion, flows, PRDs, launch plans and codebase maps.",
+  "version": "1.0.0-h6e4d249dd1",
+  "description": "Connects your AI to your Supapix boards (the Supapix MCP server) and adds Supapix's skills: slide decks and design reviews, brands and design systems, diagrams, flows and sitemaps, task boards and plans, tables and charts, PRDs, codebase maps, project memory, file imports, photo editing, 3D, video and motion.",
   "author": {
     "name": "Supapix",
     "url": "https://supapix.ai"
@@ -15,6 +15,9 @@
     "whiteboard",
     "design",
     "slides",
+    "diagrams",
+    "kanban",
+    "video",
     "mcp"
   ],
   "icon": "./assets/icon.png",

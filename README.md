@@ -3,7 +3,7 @@
 Connect your AI to [Supapix](https://supapix.ai) in one step. The `supapix` plugin adds:
 
 - the Supapix MCP server (https://app.supapix.ai/mcp): your AI can list, read and build on your boards, as you. You sign in to Supapix and click **Allow** the first time.
-- Supapix's skills: slide decks, design rules and reviews, data slides, brand spreads, motion, flows, PRDs, launch plans and codebase maps.
+- Supapix's skills: slide decks and design reviews, brands and design systems, diagrams, flows and sitemaps, task boards and plans, tables and charts, PRDs, codebase maps, project memory, file imports, photo editing, 3D, video and motion.
 - `/supapix:open-board`: open one of your boards and get its link.
 
 ## Install

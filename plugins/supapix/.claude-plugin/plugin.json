@@ -1,0 +1,24 @@
+{
+  "name": "supapix",
+  "displayName": "Supapix",
+  "version": "1.0.0-h3fe8f7167b",
+  "description": "Connects your AI to your Supapix boards (the Supapix MCP server) and adds Supapix's skills: slide decks, design rules and reviews, data slides, brand spreads, motion, flows, PRDs, launch plans and codebase maps.",
+  "author": {
+    "name": "Supapix",
+    "url": "https://supapix.ai"
+  },
+  "homepage": "https://app.supapix.ai/help/ai-mcp-connections",
+  "license": "MIT",
+  "keywords": [
+    "supapix",
+    "canvas",
+    "whiteboard",
+    "design",
+    "slides",
+    "mcp"
+  ],
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://app.supapix.ai/privacy",
+  "termsOfServiceUrl": "https://app.supapix.ai/terms",
+  "documentationUrl": "https://app.supapix.ai/help/ai-mcp-connections"
+}

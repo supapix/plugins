@@ -1,75 +1,88 @@
 ---
 name: supapix
-description: "Use Supapix as the project's visual brain from inside your IDE/agent. Pull the knowledge graph, architecture, health, route map and clusters for any codebase Supapix has open, query dependencies, run runtime QA, export the graph, and log ideas/todos back onto the canvas. Invoke whenever you need cross-file project context (\"the why\"), an architecture/dependency answer, a security/health read, or want to record a decision where the human will see it."
+description: "How to work on the person's Supapix boards through the Supapix tools: get oriented, find any command, ask before paid or permanent steps, look at the result before saying it is done, and pick the Supapix skill for the job. Use whenever the person mentions Supapix, a board or a canvas, or asks to draw, design, plan, map, film or edit something in Supapix."
 ---
-# Supapix — visual project brain (in-IDE)
+# Supapix: working on the person's boards
 
-Supapix ingests a codebase / repo / website and renders it as an infinite canvas
-of **lenses** (System Architecture, Dependency Map, System Map, User Flows,
-System Health, Scans, User Interface, Knowledge Graph, …). It also *runs* the
-user's app and scans it. This skill lets you read and write that brain over MCP
-so your answers are grounded in the project's real structure and decisions — not
-just the files in front of you.
+Supapix is an infinite canvas. A person's work is BOARDS (projects) made of CANVASES (pages) holding items: text, shapes, frames and slides, tables, kanban boards, diagrams, documents, pictures, videos, 3D objects and live web pages. The Supapix tools read and change the signed-in person's own boards, live: they watch each change land.
 
 ## Connection
 
 This plugin adds Supapix's MCP server, `supapix`, at https://app.supapix.ai/mcp. The first time you use it, the person signs in to Supapix in their browser and clicks **Allow**. Nothing to copy, no keys. If the tools are missing or say "not signed in", tell the person to connect it: in Claude Code, `/mcp` → plugin:supapix:supapix → Authenticate; in Claude.ai or Claude Desktop, Connect under the plugin's Connectors; in Codex, type `/mcp login supapix` in a session (the Codex app: Connect on the plugin's page).
 
-Tools that read files on the person's computer (codebase scans, running their app, `show_states`) need the Supapix desktop app. Everything else works from the cloud.
+This connection reaches Supapix over the internet, so it cannot read files on the person's computer. Send pictures, videos and other media as https URLs, or ask the person to drag the file into Supapix and then work with the item on the board. Tools that read local folders or run the person's app (codebase scans, `show_states`, `record_app_video`, `import_file`) need the Supapix desktop app connected to this AI instead; here they answer DESKTOP_ONLY. Everything else works from the cloud.
 
-Start a session with `list_boards` → `open_board` (or `create_board` for a new project). For a design job, load the matching Supapix skill first (`list_skills` / `get_skill`).
+The other skills in this plugin are the same ones the server's `list_skills` / `get_skill` serve, so there is no need to load them again.
 
-## When to use which tool
+## Start every job the same way
 
-**Before starting a task — get oriented:**
-- `get_project_context` — the most influential entities + relationships + the
-  *rationale* behind them (the "why" that isn't in the code). Start here.
-- `get_architecture` — component counts, types, the most-connected ("god")
-  components, edge count.
-- `get_clusters` — the modules/communities the system partitions into
-  (label-propagation), with each cluster's hubs. Use to scope a change.
+1. `where_am_i`: the board this session works on, its canvases, and what the person has selected. If it looks wrong or empty, `open_board { name }` (or `list_boards`) before you decide anything is missing: a wrong board looks exactly like a wiped one.
+2. A new project gets its own board: `create_board { name }`. Don't pile new work onto whatever board is open.
+3. An ongoing project: `get_workspace_digest { detail: "brief" }` first. It is the whole product in one call (see `project-memory`).
+4. Load the skill for the job (table below) before you place anything.
 
-**Answering a structural question:**
-- `search_graph` → `get_entity` — find a node, then expand its neighbours +
-  relationships.
-- `explain_node {node}` — one-call "tell me about X": role (hub/entry/leaf/
-  orphan/intermediary), dependencies both ways, blast radius, and cluster.
-- `get_neighbors {node}` — what a component depends on / what depends on it.
-- `shortest_path {from,to}` — how two components are connected (blast-radius,
-  refactor impact).
+## Find and run anything
 
-**Quality / risk:**
-- `get_health` — overall grade, per-domain scores (security/perf/reliability/…),
-  top open findings with file locations. The Security domain includes a
-  **STRIDE × OWASP** threat model.
+Four tools reach every Supapix command, even ones your app doesn't list:
+- `find { query }`: describe the job in plain words; get the commands for it, best first, with their arguments.
+- `read { target }`: see anything. Targets: canvas, item (with id), selection, picture, boards, workspaces, command (a command's full arguments), schema (what an item kind can change, with `kind`).
+- `do { command, args }` runs one command; `do { ops: [...] }` runs up to 200 as one change. Reversible ones return a receipt.
+- `undo { receipt }` puts a change back.
 
-**Seeing the running app (desktop app only):**
-- `show_states {query}` — when the person asks to SEE a flow, feature, section
-  or screen of their running app ("show me onboarding"), bring it up as live
-  frames on the Live App canvas. No query = the index (from the repo's
-  `supapix.states.json` and the User Flows lens). A `choose` answer means two
-  entries fit: ask, then call again with `entryId`. `app_not_running` means
-  Live App → Run app first.
+To change any property of an item: `read { target: "schema", kind }`, then `update_item { id, set: { name: value } }`. Wrong names and types are refused with the reason.
 
-**Hand off / export:**
-- `export_graph {format}` — `json` | `mermaid` | `cypher` | `dot` (Graphviz) |
-  `graphml` (Gephi/yEd/Cytoscape) | `obsidian` (one note per component).
+## Ask before paid or permanent steps
 
-**Write back so the human sees it on the canvas:**
-- `create_idea` / `add_thought` / `mark_actioned` — log ideas + decisions onto
-  the Ideas board (mark_actioned turns the card green with a summary + parked
-  alternatives).
-- `create_todo` / `complete_todo` — manage to-do cards.
-- `create_canvas` / `list_canvases` — manage pages.
+Generating images, video, 3D models and transcripts, some renders, and permanent changes (deleting a board or canvas, making a board public, inviting people) answer `needsConfirmation` with a `confirmToken`. Tell the person what it does and what it costs, wait for a clear yes, then call again with the `confirmToken`. Never pass a token they did not approve.
+
+When a job could be generated by a paid AI or built in the editor for free (an image, a video, a 3D object), name both ways and ask which, unless their words already say ("generate", "with AI" = paid; "draw", "design", "animate", "build" = the editor).
+
+## Look before you say it is done
+
+"ok: true" means stored, not seen. After any visual change, look at the pixels:
+- `get_canvas_snapshot`: the whole canvas as a picture.
+- `render_frame { frameId }` (or `region`, or `itemIds`): one slide, frame or area at full size.
+- `read_image { itemId }`: one picture. Never fetch an item's `src` link yourself: those links are private.
+
+Fix what you see, then look again. Report what you actually saw.
+
+## Safety net
+
+- `create_snapshot { name }` before a big rework.
+- `undo` for a recent change; `list_board_snapshots` then `restore_pages` to bring canvases back from a snapshot.
+- Never delete what you did not make unless the person asked.
+
+## What needs the Supapix desktop app
+
+Anything that reads files or runs programs on the person's computer: local file paths (`filePath`, `path`, `repo`), code scans and code maps, Live App screens and filming (`show_states`, `record_app_video`), `import_file`, `run_scan`. Over the internet connection, send media as https URLs, or ask the person to drag the file into Supapix and then use the item on the board. If a tool answers DESKTOP_ONLY, say so plainly: everything else still works.
+
+## Which skill for which job
+
+| The person wants | Skill |
+|---|---|
+| A slide deck, pitch or report as slides | `design-a-slide-deck` (numbers on slides: `design-data-slides`) |
+| A poster, brand page, landing hero, social posts | `art-direct-a-spread` |
+| Any layout to look designed; a check before "done" | `design-fundamentals`, `review-a-design` |
+| A brand, colours, fonts, a design system, components | `brand-and-design-system` |
+| A flowchart, architecture or ER diagram, SWOT, journey map | `draw-a-diagram` |
+| Screens laid out as a flow | `lay-out-a-flow` |
+| A sitemap or the pages of a website | `map-a-website` |
+| A kanban or task board from notes or a list | `make-a-task-board` |
+| A timeline, roadmap or launch plan | `launch-plan` |
+| A spreadsheet or numbers as a table and chart | `tables-and-charts` |
+| A PRD, brief or spec turned into a board | `document-a-prd` |
+| A codebase mapped and questioned | `map-a-codebase` |
+| Memory across sessions; the Agent Queue; working comments | `project-memory` |
+| A Figma, Lottie, Mermaid, PDF or other file brought in | `import-files` |
+| A photo edited, an image made or found | `edit-images` |
+| A 3D object, product shot or model from a photo | `make-3d-objects` |
+| A video edited, captioned or cut; a product clip | `make-a-video` |
+| Motion graphics: a title, logo reveal, animated explainer | `direct-a-motion-piece` |
 
 ## Working rules
 
-- **Ground every claim in the graph.** If you assert a dependency or a risk,
-  it should come from `get_neighbors` / `get_health`, not a guess. Edges in the
-  architecture graph are AI-*inferred* (tagged `confidence:"inferred"` in
-  exports) — say so when it matters.
-- **Record decisions where they'll be seen.** When you finish something the user
-  was weighing, `mark_actioned` the relevant idea with what you built, the
-  option chosen, and the parked alternatives — don't let it live only in chat.
-- **Never write code silently on the user's behalf from a scan finding.** Health
-  findings ship a paste-ready fix prompt; surface it, let the human apply it.
+- **Transform, don't transcribe.** A brief becomes diagrams, tables, a timeline and a plan, never paragraphs pasted into cards.
+- **One canvas at a time.** The person watches the board build; that is the point.
+- **Lists over prose** in canvas text. Every card gets an icon. Over about 100 words, use a document (`add_document`).
+- **Use ids you read.** Take board, canvas and item ids from `list_boards`, `list_canvases` and `get_canvas`; never guess one.
+- **Record what you decide** where the person will see it (see `project-memory`), not only in chat.

@@ -12,8 +12,8 @@ A data slide answers one question. Say the answer in the headline, then show onl
 | one figure | a big number (`create_artifact` / `edit_deck` layout `big-number`, or `add_text` at 160–220 px) with a one-line caption | a chart with one bar |
 | a few figures side by side | 2–4 stat blocks in a row (number 96–120 px, label 24 px under it) | a table |
 | change over time | a line chart (`add_chart`) | a pie |
-| ranking / comparing categories | a horizontal bar chart, sorted | a 3D or stacked chart |
-| parts of a whole (≤ 5 parts) | a single stacked bar, or the numbers as stat blocks | a pie with 9 slices |
+| ranking / comparing categories | a bar chart (`add_chart` chartType `bar`), sorted by value | a 3D or stacked chart |
+| parts of a whole (≤ 5 parts) | the numbers as stat blocks, or a pie of at most 5 slices | a pie with 9 slices |
 | exact values across several attributes | a table (`add_table`) | a paragraph |
 | options against criteria | a table with one row per option, the recommended one highlighted | three text columns |
 

@@ -1,7 +1,6 @@
 ---
 name: open-board
 description: "Open one of the person's Supapix boards and give them its link. Use when they say \"open my Supapix board\", \"show my boards\", \"switch to the … board\", or start talking about a Supapix project."
-argument-hint: "[board name]"
 ---
 # Open a Supapix board
 

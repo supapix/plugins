@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "supapix": {
+      "type": "http",
+      "url": "https://app.supapix.ai/mcp"
+    }
+  }
+}
